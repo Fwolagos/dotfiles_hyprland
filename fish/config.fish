@@ -12,3 +12,6 @@ alias search="pacman -Ss "
 alias searchpc="pacman -Ql "
 alias stopoffice="podman stop LinOffice"
 alias remove="sudo pacman -R "
+alias checkspace="ncdu"
+alias copy="wl-copy"
+
