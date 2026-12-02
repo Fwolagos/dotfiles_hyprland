@@ -1,9 +1,4 @@
-vim.opt.number = true
-vim.opt.relativenumber = false
-vim.opt.cursorline = true
-vim.opt.expandtab = false
-vim.opt.wrap = true
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.clipboard = "unnamedplus"
-vim.opt.swapfile = true 
+require("config/lazy")
+require("config/options")
+require("config/keymaps")
+
