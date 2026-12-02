@@ -1,0 +1,13 @@
+[Unit]
+Description=Run wallpaper updater periodically
+After=graphical-session.target
+
+[Timer]
+# Tiempo a esperar después de iniciar la sesión gráfica antes de la primera ejecución
+OnStartupSec=10m
+
+# Intervalo de tiempo entre cada ejecución (ej. cada 30 minutos)
+OnUnitActiveSec=5m
+
+[Install]
+WantedBy=timers.target
