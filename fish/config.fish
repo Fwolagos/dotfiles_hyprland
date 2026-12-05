@@ -14,4 +14,4 @@ alias stopoffice="podman stop LinOffice"
 alias remove="sudo pacman -R "
 alias checkspace="ncdu"
 alias copy="wl-copy"
-
+alias instally="yay -S"
