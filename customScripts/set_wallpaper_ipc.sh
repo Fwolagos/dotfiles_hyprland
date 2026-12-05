@@ -7,6 +7,4 @@ img=$(find "$HOME/customScripts/wallpaper" -type f \( \
 \) | shuf -n 1)
 wal -i "$img" -n
 hyprctl hyprpaper wallpaper ",$img,cover"
-export  WALLPAPER_PATH="HOla"
-echo $WALLPAPER_PATH
-#export  WALLPAPER_PATH="$img"
+
