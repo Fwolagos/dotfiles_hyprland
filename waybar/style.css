@@ -38,12 +38,7 @@ window#waybar {
 #workspaces button.active label{
     color: @color2;
     font-weight: bold;
-}/*
-#workspaces button.special {
-    color: @nord_blue;
-    font-weight: bold;
 }
-*/
 #clock {
     color: @color6;
     font-weight: bold;
@@ -62,3 +57,17 @@ window#waybar {
     color: @color12;
 }
 
+#custom-separator{
+	color: @color8;
+}
+
+#tray{
+	padding: 10px;
+}
+#tray menu{
+	background-color: alpha(@background,0.90); 
+	border-radius: 5px;
+}
+#tray menuitem:hover {
+    background-color: @color2;
+}

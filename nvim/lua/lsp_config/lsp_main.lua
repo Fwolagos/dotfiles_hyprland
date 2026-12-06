@@ -1,0 +1,5 @@
+require("lsp_config/lsp_bash")
+require("lsp_config/lsp_lua")
+require("lsp_config/lsp_python")
+require("lsp_config/lsp_css")
+require("lsp_config/lsp_json")
