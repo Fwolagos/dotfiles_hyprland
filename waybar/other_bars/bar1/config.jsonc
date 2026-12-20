@@ -1,0 +1,174 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 33,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+
+	"modules-left": ["custom/distro",
+		"hyprland/workspaces",
+		"custom/separator",
+		"tray"
+	],
+	"modules-center": [
+		"custom/notify",
+		"clock"
+	],
+	"modules-right": [
+		"hyprland/language",
+		"wireplumber#source-muted",
+		"network",
+		"wireplumber",
+		"bluetooth",
+		"memory",
+		"cpu",
+		"temperature",
+		"battery"
+	],
+
+	"custom/notify":{
+		"format":"",
+		"on-click":"Daemon-notify",
+		"tooltip":false //this option allows that the icon dont show anything
+	},
+
+	"wireplumber#source-muted": {
+		"node-type": "Audio/Source",
+		"format": "󰍬",
+		"format-muted": "󰍭",
+		"tooltip": false
+	},
+
+	"hyprland/workspaces": {
+		"format": "{icon}",
+		"show-special":true,
+		"format-icons":{
+			"special":"󰮯",
+			"special:magic":"󰮯",
+			"magic":"󰮯"
+		}
+	},
+
+	"custom/distro": {
+		"format": " ",
+		"tooltip": false
+	},
+
+
+	"clock": {
+		// "format": "󰀠\u2002{:%I:%M %p}",
+		"format": "\u2002{:%I:%M %p}",
+		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "month",
+			"format": {
+				"today": "<span color='#1793d1'><b>{}</b></span>"
+			}
+		}
+	},
+
+	"network": {
+		"interface": "wlan0",
+		"format-wifi": "{icon}",
+		"format-ethernet": "󰈀",
+		"format-disconnected": "󰤮",
+		"on-click": "kitty -e nmtui",
+		"format-icons": [
+			"󰤯",
+			"󰤟",
+			"󰤢",
+			"󰤥",
+			"󰤨"
+		],
+		"tooltip-format-wifi": "{essid} ({signalStrength}%)"
+	},
+
+	"bluetooth": {
+		"format": "\u2002{status}",
+		// "format-disabled": "󰂲\u2002Off",
+		"format-disabled": "",
+		"format-connected": "󰂱\u2002{num_connections}",
+		"tooltip-format": "{controller_alias}\t{controller_address}"
+	},
+
+	"cpu": {
+		"format": "\u2002\n{usage}%",
+		"justify": "center",
+		"interval": 2,
+		"on-click": "missioncenter"
+	},
+
+
+	"memory": {
+		"format": "\u2002\n{percentage}%",
+		"justify": "center",
+		"interval": 2,
+		"on-click": "missioncenter"
+	},
+
+	"temperature": {
+		"thermal-zone": 2,
+		"hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"],
+		"critical-threshold": 80,
+		"format-critical": "\u2002\n{temperatureC}°",// the temperature is in celcius
+		"format": "\u2002\n{temperatureC}°",
+		"justify": "center",
+		"interval":  2,
+		"tooltip":false
+	},
+
+	"battery": {
+		"states": {
+			"warning": 20,
+			"critical": 15
+		},
+		"format": "{icon}\u2002\n{capacity}",
+		"justify": "center",
+		"format-icons": ["", "", "", "", ""],
+
+		"events": {  //This block code only work on laptop in desktop pc unable this block
+			"on-discharging-warning": "notify-send -u normal 'Low Battery'",
+			"on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+			"on-charging-100": "notify-send -u normal 'Battery Full!'",
+			"on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+			"on-charging": "notify-send -u normal 'Power Switch' Charging'"
+		}
+	},
+
+	"hyprland/language":{
+		"format": "{short}",
+		"tooltip":false
+
+	},
+	"wireplumber":{
+		"format": "{icon}\u2002\n{volume}%",
+		"justify":"center",
+		// "format": "{icon}\u2002{volume}%",
+		"format-muted": "",
+		"format-icons": [
+        "",
+        "",
+        ""],
+		"tooltip":false
+	},
+
+	"tray": {
+		"icon-size": 21,
+		"spacing": 10,
+		"icons": {
+			"blueman": "bluetooth",
+			"TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png",
+			"spotify": false,
+			"dropbox-client-*": "dropbox"
+		},
+		"orders": {
+			"wechat": 99
+		},
+		"tooltip": false
+	},
+	"custom/separator": {
+		"format": "│",
+		"tooltip": false
+	}
+}

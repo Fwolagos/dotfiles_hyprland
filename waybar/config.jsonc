@@ -11,8 +11,12 @@
 		"custom/separator",
 		"tray"
 	],
-	"modules-center": ["clock"],
+	"modules-center": [
+		"custom/notify",
+		"clock"
+	],
 	"modules-right": [
+		"hyprland/language",
 		"wireplumber#source-muted",
 		"network",
 		"wireplumber",
@@ -20,15 +24,20 @@
 		"memory",
 		"cpu",
 		"temperature",
-		"gpu",
-		"battery",
-		"hyprland/language"
+		"battery"
 	],
+
+	"custom/notify":{
+		"format":"",
+		"on-click":"Daemon-notify",
+		"tooltip":false //this option allows that the icon dont show anything
+	},
+
 	"wireplumber#source-muted": {
 		"node-type": "Audio/Source",
 		"format": "󰍬",
 		"format-muted": "󰍭",
-		"tooltip": true
+		"tooltip": false
 	},
 
 	"hyprland/workspaces": {
@@ -48,8 +57,15 @@
 
 
 	"clock": {
-		"format": "󰀠\u2002{:%I:%M %p}",
-		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+		// "format": "󰀠\u2002{:%I:%M %p}",
+		"format": "\u2002{:%I:%M %p}",
+		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "month",
+			"format": {
+				"today": "<span color='#1793d1'><b>{}</b></span>"
+			}
+		}
 	},
 
 	"network": {
@@ -57,6 +73,7 @@
 		"format-wifi": "{icon}",
 		"format-ethernet": "󰈀",
 		"format-disconnected": "󰤮",
+		"on-click": "nm-sidebar",
 		"format-icons": [
 			"󰤯",
 			"󰤟",
@@ -69,53 +86,71 @@
 
 	"bluetooth": {
 		"format": "\u2002{status}",
-		"format-disabled": "󰂲\u2002Off",
+		// "format-disabled": "󰂲\u2002Off",
+		"format-disabled": "",
 		"format-connected": "󰂱\u2002{num_connections}",
 		"tooltip-format": "{controller_alias}\t{controller_address}"
 	},
 
 	"cpu": {
-		"format": "\u2002{usage}%",
-		"interval": 2
+		"format": "\u2002\n{usage}%",
+		"justify": "center",
+		"interval": 2,
+		"on-click": "missioncenter"
 	},
 
-	"gpu": {
-		"exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits",
-		"format": "󰢮\u2002{}%",
-		"interval": 2
-	},
 
 	"memory": {
-		"format": "\u2002{percentage}%",
-		"interval": 2
+		"format": "\u2002\n{percentage}%",
+		"justify": "center",
+		"interval": 2,
+		"on-click": "missioncenter"
 	},
 
 	"temperature": {
 		"thermal-zone": 2,
 		"hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"],
 		"critical-threshold": 80,
-		"format-critical": "\u2002{temperatureC}°",// the temperature is in celcius
-		"format": "\u2002{temperatureC}°",
-		"interval":  2
+		"format-critical": "\u2002\n{temperatureC}°",// the temperature is in celcius
+		"format": "\u2002\n{temperatureC}°",
+		"justify": "center",
+		"interval":  2,
+		"tooltip":false
 	},
 
 	"battery": {
 		"states": {
-			"warning": 30,
+			"warning": 20,
 			"critical": 15
 		},
-		"format": "{icon}\u2002{capacity}",
-		"format-icons": ["", "", "", "", ""]
+		"format": "{icon}\u2002\n{capacity}",
+		"justify": "center",
+		"format-icons": ["", "", "", "", ""],
+
+		"events": {  //This block code only work on laptop in desktop pc unable this block
+			"on-discharging-warning": "notify-send -u normal 'Low Battery'",
+			"on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+			"on-charging-100": "notify-send -u normal 'Battery Full!'",
+			"on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+			"on-charging": "notify-send -u normal 'Power Switch' Charging'"
+		}
 	},
 
 	"hyprland/language":{
-		"format": "{short}"
+		"format": "{short}",
+		"tooltip":false
 
 	},
 	"wireplumber":{
-		"format": "{icon}\u2002{volume}%",
+		"format": "{icon}\u2002\n{volume}%",
+		"justify":"center",
+		// "format": "{icon}\u2002{volume}%",
 		"format-muted": "",
-		"format-icons": ["", "", ""]
+		"format-icons": [
+        "",
+        "",
+        ""],
+		"tooltip":false
 	},
 
 	"tray": {

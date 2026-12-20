@@ -1,0 +1,86 @@
+@import url("/home/antony/.cache/wal/colors-waybar.css");
+@define-color arch #1793D1;
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Nerd Font", "Font Awesome 6 Free", Roboto, sans-serif;
+    font-size: 17px;
+    min-height: 0;
+	color: @foreground;
+}
+
+window#waybar {
+	/*background: alpha(@background,0.85);*/
+    background: transparent;
+}
+
+/* Contenedores con bordes redondeados (estilo píldora) */
+.modules-left, .modules-center, .modules-right {
+    /*background-color: @nord_bg;*/
+	background-color: alpha(@background,0.70); /*85*/
+    /*border: 1px solid ;*/
+    border-radius: 0 0 60px 60px;
+    padding: 0px 20px;
+}
+
+.modules-left{
+    border-radius: 0 0 60px 0px;
+}
+.modules-right{
+    border-radius: 0 0 0px 60px;
+}
+/* Espaciado de íconos y texto */
+#workspaces button label{
+    padding: 0 8px;
+    color: @color8;
+}
+
+#workspaces button.active label{
+    color: @color2;
+    font-weight: bold;
+}
+#clock {
+    color: @color6;
+    font-weight: bold;
+}
+tooltip {
+	background-color: alpha(@background,0.70); /*85*/
+    border-radius: 12px;
+}
+
+#custom-distro{
+	color: @arch;
+    font-weight: bold;
+}
+#workspaces button:hover{
+	border-radius: 8px;
+	color: @color1;
+	background: transparent;
+}
+#network, #bluetooth, #cpu, #memory, #temperature, #battery,  #language, #wireplumber{
+    padding: 0 7px;
+    color: @color12;
+}
+
+#custom-separator{
+	color: @color8;
+}
+
+#custom-notify{
+	font-size: 30px;
+	padding: 8px;
+	color:@color6;
+}
+
+#tray{
+	padding: 10px;
+}
+
+#tray menu{
+	background-color: alpha(@background,0.90); 
+	border-radius: 5px;
+}
+
+#tray menuitem:hover {
+    background-color: @color2;
+}
