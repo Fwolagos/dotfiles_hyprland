@@ -22,12 +22,23 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+
 hl.monitor({
     output   = "",
+    -- output   = "eDP-1", -- this config is when are two monitors
     mode     = "preferred",
+	mirror = "eDP-1", -- this line make a mirror a main window, whiout this line the window is extended
     position = "auto",
     scale    = 1.5,
 })
+
+--This config is for other monitor, enable o disable if you need 
+-- hl.monitor({ 
+-- 	output = "HDMI-A-1",
+-- 	mode = "preferred",
+-- 	position = "auto",
+-- 	scale = 1.33,
+-- })
 
 
 ---------------------
@@ -280,29 +291,29 @@ hl.config({
         kb_variant = "",
         kb_model   = "",
         kb_options = "grp:win_space_toggle",
-        kb_rules   = "",
+		kb_rules   = "",
 
-        follow_mouse = 1,
+		follow_mouse = 1,
 
-        sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+		sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
-        touchpad = {
-            natural_scroll = true,
-        },
-    },
+		touchpad = {
+			natural_scroll = true,
+		},
+	},
 })
 
 hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace"
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace"
 })
 
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
+	name        = "epic-mouse-v1",
+	sensitivity = -0.5,
 })
 
 
@@ -323,8 +334,15 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind("ALT".. " + B", hl.dsp.exec_cmd(browser))    
---hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/hypr/reload_hypr_autostart.sh"))    
---hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hprctl reload || ~/.config/hypr/reload_hypr_autostart.sh"))    
+hl.bind(mainMod .. " + G", function() -- go to float windows or tiling windows
+    local window = hl.get_active_window()
+    if not window then return end
+
+    hl.dispatch(hl.dsp.window.cycle_next({
+        floating = not window.floating,
+        tiled = window.floating,
+    }))
+end, { description = "Switch focus between tiled and floating windows" })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("~/.config/hypr/reload_hypr_autostart.sh"))    
 hl.bind(mainMod .. "+ ALT + L", hl.dsp.exec_cmd("hyprlock"))    
 hl.bind(mainMod .. "+ ALT + ESCAPE", hl.dsp.exec_cmd("shutdown now"))    
@@ -334,14 +352,31 @@ hl.bind("ALT".. " + W", hl.dsp.exec_cmd(whatsapp))
 hl.bind("ALT".. " + C", hl.dsp.exec_cmd("code"))
 hl.bind("ALT".. " + T", hl.dsp.exec_cmd("Telegram"))
 
-hl.bind("PRINT", hl.dsp.exec_cmd("grim - | wl-copy"))
+hl.bind("PRINT", hl.dsp.exec_cmd("grim  - | wl-copy "))
 hl.bind(" SHIFT + PRINT", hl.dsp.exec_cmd('grim -g"$(slurp)" - | wl-copy'))
+hl.bind(" CTRL + PRINT", hl.dsp.exec_cmd('grim -g"$(slurp)"  ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + k",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + y", function() -- put a pinned and pop windows 
+    hl.dispatch(hl.dsp.window.float({ action = "set" }))
+    hl.dispatch(hl.dsp.window.resize({
+        x = 253,
+        y = 169,
+        relative = false
+    }))
+
+    hl.dispatch(hl.dsp.window.move({
+        x = 1021,
+        y = 53,
+        relative = false
+    }))
+
+    hl.dispatch(hl.dsp.window.pin({ action = "toggle" }))
+end)
 -- move windowd ---
 hl.bind(mainMod .. " + SHIFT + K",                   hl.dsp.window.move({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + L",                hl.dsp.window.move({ direction = "r" }))
@@ -355,9 +390,9 @@ hl.bind(mainMod .. " + F",           hl.dsp.window.fullscreen()) --Pantalla comp
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+	local key = i % 10 -- 10 maps to key 0
+	hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
+	hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -398,27 +433,27 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Example window rules that are useful
 
 local suppressMaximizeRule = hl.window_rule({
-    -- Ignore maximize requests from all apps. You'll probably like this.
-    name  = "suppress-maximize-events",
-    match = { class = ".*" },
+	-- Ignore maximize requests from all apps. You'll probably like this.
+	name  = "suppress-maximize-events",
+	match = { class = ".*" },
 
-    suppress_event = "maximize",
+	suppress_event = "maximize",
 })
 -- suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule({
-    -- Fix some dragging issues with XWayland
-    name  = "fix-xwayland-drags",
-    match = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
-    },
+	-- Fix some dragging issues with XWayland
+	name  = "fix-xwayland-drags",
+	match = {
+		class      = "^$",
+		title      = "^$",
+		xwayland   = true,
+		float      = true,
+		fullscreen = false,
+		pin        = false,
+	},
 
-    no_focus = true,
+	no_focus = true,
 })
 
 -- Layer rules also return a handle.
@@ -431,9 +466,9 @@ hl.window_rule({
 
 -- Hyprland-run windowrule
 hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
+	name  = "move-hyprland-run",
+	match = { class = "hyprland-run" },
 
-    move  = "20 monitor_h-120",
-    float = true,
+	move  = "20 monitor_h-120",
+	float = true,
 })
