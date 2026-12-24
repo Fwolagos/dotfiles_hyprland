@@ -353,8 +353,9 @@ hl.bind("ALT".. " + C", hl.dsp.exec_cmd("code"))
 hl.bind("ALT".. " + T", hl.dsp.exec_cmd("Telegram"))
 
 hl.bind("PRINT", hl.dsp.exec_cmd("grim  - | wl-copy "))
+hl.bind(" CTRL + PRINT ", hl.dsp.exec_cmd('grim   ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png grim - | wl-copy'))
 hl.bind(" SHIFT + PRINT", hl.dsp.exec_cmd('grim -g"$(slurp)" - | wl-copy'))
-hl.bind(" CTRL + PRINT", hl.dsp.exec_cmd('grim -g"$(slurp)"  ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'))
+hl.bind(" SHIFT + CTRL + PRINT", hl.dsp.exec_cmd('grim -g"$(slurp)"  ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h",  hl.dsp.focus({ direction = "left" }))
