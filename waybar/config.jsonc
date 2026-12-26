@@ -18,9 +18,9 @@
 	"modules-right": [
 		"hyprland/language",
 		"wireplumber#source-muted",
+		"bluetooth",
 		"network",
 		"wireplumber",
-		"bluetooth",
 		"memory",
 		"cpu",
 		"temperature",
