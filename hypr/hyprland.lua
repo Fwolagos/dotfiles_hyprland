@@ -247,6 +247,11 @@ hl.window_rule({
     opacity = 0.0
 })
 
+hl.device({ -- disable the touch screen
+    name = "gtch7503:00-2a94:d64d",
+    enabled = false
+})
+
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
     dwindle = {
