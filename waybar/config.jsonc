@@ -13,7 +13,7 @@
 	],
 	"modules-center": [
 		"custom/notify",
-		"clock"
+		"clock","power-profiles-daemon"
 	],
 	"modules-right": [
 		"hyprland/language",
@@ -118,57 +118,75 @@
 		"tooltip":false
 	},
 
-	"battery": {
-		"states": {
-			"warning": 20,
-			"critical": 15
+	"power-profiles-daemon": {
+		"format": "{icon}",
+		"tooltip-format": "Power profile: {profile}nCPU driver: {cpu_driver}nPlatform driver: {platform_driver}",
+		"tooltip": false,
+		"format-icons": {
+			"default": "",
+			"performance": "",
+			"balanced": "",
+			"power-saver": ""
 		},
-		"format": "{icon}\u2002\n{capacity}",
-		"justify": "center",
-		"format-icons": ["", "", "", "", ""],
+		"on-click-middle": "powerprofilesctl set balanced",
+		"actions": {
+			"on-click": "previous",
+			"on-click-right": "next"
+		}},
 
-		"events": {  //This block code only work on laptop in desktop pc unable this block
-			"on-discharging-warning": "notify-send -u normal 'Low Battery'",
-			"on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
-			"on-charging-100": "notify-send -u normal 'Battery Full!'",
-			"on-discharging": "notify-send -u normal 'Power Switch' Discharging",
-			"on-charging": "notify-send -u normal 'Power Switch' Charging'"
-		}
-	},
+		"battery": {
+			"states": {
+				"warning": 20,
+				"critical": 15
+			},
+			"format": "{icon}\u2002\n{capacity}%",
+			"justify": "center",
+			"format-icons": {
+				"default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+				"charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]},
 
-	"hyprland/language":{
-		"format": "{short}",
-		"tooltip":false
+				"events": {  //This block code only work on laptop in desktop pc unable this block
+					"on-discharging-warning": "notify-send -u normal 'Low Battery'",
+					"on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+					"on-charging-100": "notify-send -u normal 'Battery Full!'",
+					"on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+					"on-charging": "notify-send -u normal 'Power Switch' Charging'"
+				}
+		},
 
-	},
-	"wireplumber":{
-		"format": "{icon}\u2002\n{volume}%",
-		"justify":"center",
+		"hyprland/language":{
+			"format": "{short}",
+			"tooltip":false
+
+		},
+		"wireplumber":{
+			"format": "{icon}\u2002\n{volume}%",
+			"justify":"center",
 		// "format": "{icon}\u2002{volume}%",
 		"format-muted": "",
 		"format-icons": [
-        "",
-        "",
-        ""],
-		"tooltip":false
-	},
+			"",
+			"",
+			""],
+			"tooltip":false
+		},
 
-	"tray": {
-		"icon-size": 21,
-		"spacing": 10,
-		"icons": {
-			"blueman": "bluetooth",
-			"TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png",
-			"spotify": false,
-			"dropbox-client-*": "dropbox"
+		"tray": {
+			"icon-size": 21,
+			"spacing": 10,
+			"icons": {
+				"blueman": "bluetooth",
+				"TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png",
+				"spotify": false,
+				"dropbox-client-*": "dropbox"
+			},
+			"orders": {
+				"wechat": 99
+			},
+			"tooltip": false
 		},
-		"orders": {
-			"wechat": 99
-		},
-		"tooltip": false
-	},
-	"custom/separator": {
-		"format": "│",
-		"tooltip": false
+		"custom/separator": {
+			"format": "│",
+			"tooltip": false
+		}
 	}
-}
