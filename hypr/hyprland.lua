@@ -27,20 +27,29 @@ hl.monitor({
     output   = "",
     -- output   = "eDP-1", -- this config is when are two monitors
     mode     = "preferred",
-	mirror = "eDP-1", -- this line make a mirror a main window, whiout this line the window is extended
+	-- mirror = "eDP-1", -- this line make a mirror a main window, whiout this line the window is extended
     position = "auto",
     scale    = 1.5,
 })
 
 --This config is for other monitor, enable o disable if you need 
--- hl.monitor({ 
--- 	output = "HDMI-A-1",
--- 	mode = "preferred",
--- 	position = "auto",
--- 	scale = 1.33,
--- })
+hl.monitor({ 
+	output = "HDMI-A-1",
+	mode = "preferred",
+	position = "auto-left",
+	-- scale = 1.33,
+})
 
 
+---------------------
+---- Second Monitor ----
+---------------------
+hl.workspace_rule({
+    workspace = "9",
+    monitor = "HDMI-A-1", -- CAMBIAR por tu monitor real
+    persistent = true,
+    default = true,
+})
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
