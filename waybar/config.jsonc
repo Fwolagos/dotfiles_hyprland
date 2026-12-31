@@ -86,10 +86,11 @@
 
 	"bluetooth": {
 		"format": "\u2002{status}",
-		// "format-disabled": "󰂲\u2002Off",
-		"format-disabled": "",
+		"format-disabled": "󰂲",
 		"format-connected": "󰂱\u2002{num_connections}",
-		"tooltip-format": "{controller_alias}\t{controller_address}"
+		"format-disabled": "",
+		"tooltip-format": "{controller_alias}\t{controller_address}",
+		"on-click": "blueman-manager"
 	},
 
 	"cpu": {
@@ -162,6 +163,7 @@
 		"wireplumber":{
 			"format": "{icon}\u2002\n{volume}%",
 			"justify":"center",
+			"on-click":"pavucontrol",
 		// "format": "{icon}\u2002{volume}%",
 		"format-muted": "",
 		"format-icons": [
